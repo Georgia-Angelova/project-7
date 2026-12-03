@@ -522,6 +522,29 @@ else:
 
                         st.info(comment or "Все още няма коментар.")
 
+# AI АСИСТЕНТ НА УЧИТЕЛЯ
+
+def ai_assistant(question):
+
+    client = OpenAI(
+        api_key=st.secrets["OPENAI_API_KEY"]
+    )
+
+    response = client.responses.create(
+        model="gpt-5.5",
+        instructions="""
+        Ти си AI помощник на български учител.
+        Помагаш при създаване на уроци,
+        тестове, домашни и проверка на ученически работи.
+        Отговаряш на български език.
+        Даваш конструктивни и полезни съвети.
+        Не поставяш окончателни оценки вместо учителя.
+        """,
+        input=question
+    )
+
+    return response.output_text
+
             else:
                 st.info("Все още нямаш предадени домашни.")
 
