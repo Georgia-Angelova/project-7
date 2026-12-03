@@ -1,2 +1,1 @@
 streamlit
-from openai import OpenAI
